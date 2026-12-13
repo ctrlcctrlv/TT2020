@@ -1,0 +1,8 @@
+# Python packages for the TT2020 build. gen_all.sh installs these into build/.venv.
+# FontForge's Python module and PyGObject can't come from here: see PREREQUISITES.md.
+
+# Reads/writes TTF and WOFF2 ([woff] pulls in brotli, needed for WOFF2)
+fonttools[woff]>=4.40
+
+# The `gegl` module used by styleD.py and gen_cell_noise.py. Not on PyPI; pinned to a known commit.
+python-gegl @ git+https://github.com/jsbueno/python-gegl@59b14105e5ad76899b53d3965022883c5524f8b4

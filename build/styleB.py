@@ -26,7 +26,9 @@ for layer in im.layers:
 pdb.plug_in_gauss(im, im.active_drawable, 80, 80, 0)
 cell_noise_file = "gegl:cell-noise/{}x{}x{}.png".format(im.height, im.width, seed)
 if not os.path.isfile(cell_noise_file):
-    command = "/usr/bin/python3.8 gen_cell_noise.py -h {} -w {} -o 'gegl:cell-noise' -s {}".format(im.height, im.width, seed)
+    # A GIMP AppImage points these variables at its own libraries, which would break the system Python.
+    clean_env = "env -u LD_LIBRARY_PATH -u PYTHONHOME -u PYTHONPATH -u GI_TYPELIB_PATH -u GEGL_PATH -u BABL_PATH"
+    command = clean_env + " '{}' gen_cell_noise.py -h {} -w {} -o 'gegl:cell-noise' -s {}".format(os.environ.get("PYTHON", "python3"), im.height, im.width, seed)
     os.system(command)
 la = pdb.gimp_file_load_layer(im, cell_noise_file)
 new_mask = pdb.gimp_layer_create_mask(la, 5)

@@ -25,5 +25,11 @@ g2[-1].path = outfile
 g2[0].value = (1, 1, 1)
 g2[2].width = 500
 g2[2].height = 1000
+# Newer GEGL also turns anything above `high` (default 1.0) black. Rounding puts the white background just over that.
+if "high" in g2[3].properties:
+    g2[3].high = 2.0
+# The default of 0.5 gives much thinner letters than the released fonts with GEGL 0.4.48.
+# 0.56 was found by comparing the inked area of a few glyphs with dist/TT2020StyleD-Regular.ttf.
+g2[3].value = 0.56
 g.plug_as_aux(g2[1])
 g2()

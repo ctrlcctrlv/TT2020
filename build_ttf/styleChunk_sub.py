@@ -16,12 +16,15 @@ for gO in sys.stdin.readlines():
     print("Trying {} \u2026".format(g.glyphname))
 
     g.clear()
+    # Trace in a scratch glyph, so that the bitmap doesn't stay in the font.
+    t = f.createChar(-1,"trace.scratch")
     try:
-      g.importOutlines("build{}/style{}/{}.{}.png".format("I" if ita == "ita" else ita,S,origglyphname,j))
+      t.importOutlines("build{}/style{}/{}.{}.png".format("I" if ita == "ita" else ita,S,origglyphname,j))
     except:
       print("Failed to import {}".format(g.glyphname))
-    g.autoTrace()
-    g.clearBackground()
+    t.autoTrace()
+    g.foreground = t.foreground
+    f.removeGlyph(t)
     g.right_side_bearing=547
 f.save()
 f.close()
