@@ -26,3 +26,5 @@ for gL in grouper(100, G):
   glyphs = "\n".join([e for e in gL if e is not None])
   pr = subprocess.Popen(["fontforge", "-lang=py", "-script", "styleChunk_sub.py", S, ita], stdin=subprocess.PIPE, bufsize=0)
   pr.communicate(glyphs.encode("ascii"))
+  if pr.returncode != 0:
+    sys.exit("styleChunk_sub.py failed")
