@@ -43,7 +43,9 @@ export GIMP=/path/to/GIMP-2.10.AppImage
 
 The first run creates a Python virtual environment in `build/.venv` and installs [requirements.txt](requirements.txt) into it. You don't need to activate it yourself.
 
-@@TIME@@ If a build stops, run the same command again: finished stages are skipped. After changing a source file or a script, run `--clean` first, or your change may be skipped too.
+**Expect this to take a while.** Each style means more than 7,000 images for regular and 4,000 for italic. On a 12-core machine, `./gen_all.sh Base D` took 71 minutes and 700 MB of disk space.
+
+If a build stops, run the same command again: finished stages are skipped. After changing a source file or a script, run `--clean` first, or your change may be skipped too.
 
 Styles F and G exist only in regular. The script doesn't make their smaller `-ASCII` editions.
 
@@ -109,7 +111,14 @@ export TT_SFD=../TT.sfd     # or ../TT_ita.sfd
 | `… is version 3.x` | The style scripts need GIMP 2.10; see [PREREQUISITES.md](PREREQUISITES.md#3-gimp-210-with-python-fu). |
 | `style B failed on its first glyph` | GIMP started but the script failed, and its output is printed above the message. Usually that GIMP has no Python-Fu. |
 | `… SVGs but … PNGs` or `… of … images` | Some jobs failed. Run the command again; if it keeps happening, use a lower `--jobs`. |
+| `… unexpectedly blank` | Very small marks can fade away completely. About 100 is normal for style D regular, mostly Hebrew vowel points; the released font has the same gaps. The build stops if more than 2% are blank. |
 | `Invalid 2nd order spline` or `Failed to find NameList` | Harmless FontForge messages about the source files. |
+
+## Differences from the released fonts
+
+A rebuilt font looks like the released one, but isn't identical: the tools have changed since 2020, so the random patterns differ. Style D's threshold was adjusted to give the same weight with GEGL 0.4.48; a much older or newer GEGL may need a different value in `styleD.py`.
+
+Styles B, E, F and G have not been rebuilt with these updated scripts yet. Compare your first build of them with [dist/](../dist/).
 
 ## Ideas for future work
 
